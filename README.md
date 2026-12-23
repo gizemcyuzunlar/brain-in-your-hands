@@ -6,10 +6,10 @@ Creative Coding Experiment 001: web kamerasıyla algılanan el hareketleriyle d�
 
 Gerekenler: [Node.js](https://nodejs.org) (20.19+ veya 22.12+) ve [Git](https://git-scm.com).
 
-Depoyu ilk kez indiriyorsan (`KULLANICI` yerine GitHub adın):
+Depoyu ilk kez indiriyorsan:
 
 ```powershell
-git clone https://github.com/KULLANICI/brain-in-your-hands.git
+git clone https://github.com/gizemcyuzunlar/brain-in-your-hands.git
 ```
 
 Proje klasörünün içinde paketleri kur (`package-lock.json`'daki sürümlerin aynısı):
