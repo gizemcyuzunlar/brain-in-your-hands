@@ -1,0 +1,74 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  background: #05040b;
+  color: #e8e6f5;
+  font: 14px/1.5 ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+#scene { display: block; width: 100vw; height: 100vh; cursor: grab; touch-action: none; }
+#scene:active { cursor: grabbing; }
+
+header { position: fixed; top: 28px; left: 32px; pointer-events: none; }
+h1 { font-size: clamp(18px, 2.6vw, 30px); font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; }
+header p { opacity: 0.6; }
+
+#loading { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; letter-spacing: 0.2em; }
+
+#panel { position: fixed; right: 24px; bottom: 24px; width: 260px; display: grid; gap: 10px; }
+
+#preview { position: relative; border: 1px solid #ffffff26; border-radius: 10px; overflow: hidden; background: #000; }
+/* Ayna görüntüsü: hem videoyu hem çizimi aynı şekilde çeviriyoruz. */
+#video, #overlay { display: block; width: 100%; transform: scaleX(-1); }
+#overlay { position: absolute; inset: 0; height: 100%; }
+
+#status { color: #9ff5e4; min-height: 3em; }
+.buttons { display: flex; gap: 8px; }
+button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ffffff40;
+  border-radius: 999px;
+  background: #ffffff0d;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover, button:focus-visible { border-color: #b9a6ff; background: #b9a6ff26; }
+button:disabled { opacity: 0.5; cursor: wait; }
+button[aria-pressed='true'] { border-color: #9ff5e4; background: #9ff5e426; }
+
+#legend { position: fixed; top: 120px; left: 32px; display: grid; gap: 4px; max-height: calc(100vh - 200px); overflow: auto; }
+#legend button { flex: none; display: flex; align-items: center; gap: 8px; padding: 5px 12px; text-align: left; font-size: 12px; }
+#legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+
+#info { position: fixed; top: 28px; right: 24px; width: 260px; padding: 14px 16px; border: 1px solid #ffffff26; border-radius: 10px; background: #0d0b18d9; }
+#info h2 { font-size: 17px; font-weight: 400; margin: 2px 0 8px; }
+#info-group { color: #9ff5e4; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+#info-text { opacity: 0.7; font-size: 12px; }
+#info-en { margin: -6px 0 8px; opacity: 0.45; font-size: 11px; font-style: italic; }
+#info-en:empty { display: none; }
+
+#tooltip { position: fixed; z-index: 2; transform: translate(14px, 14px); padding: 5px 9px; border-radius: 6px; background: #0d0b18f2; border: 1px solid #ffffff33; font-size: 12px; pointer-events: none; white-space: nowrap; }
+
+/* Parmak imleci; halka dolunca seçim yapılır. */
+#cursor { position: fixed; z-index: 3; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(#9ff5e4 calc(var(--p, 0) * 1turn), #ffffff40 0);
+  mask: radial-gradient(circle, #000 3px, #0000 4px 12px, #000 13px); }
+.note { font-size: 11px; opacity: 0.5; }
+
+footer { position: fixed; left: 32px; bottom: 20px; max-width: calc(100vw - 340px); font-size: 11px; opacity: 0.5; }
+footer a { color: inherit; }
+
+@media (max-width: 640px) {
+  header { top: 16px; left: 16px; right: 16px; }
+  #panel { right: 12px; left: 12px; bottom: 56px; width: auto; }
+  #preview { width: 160px; }
+  #legend { top: 100px; left: 12px; right: 12px; display: flex; overflow-x: auto; }
+  #legend button { white-space: nowrap; }
+  #info { top: 150px; left: 12px; right: 12px; width: auto; }
+  footer { left: 12px; right: 12px; bottom: 8px; max-width: none; }
+}

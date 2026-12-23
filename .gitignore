@@ -1,0 +1,18 @@
+# Bağımlılıklar (npm install ile geri gelir)
+node_modules/
+
+# Üretilen dosyalar (npm run dev / build yeniden oluşturur)
+dist/
+public/mediapipe/
+
+# Gizli bilgiler ve kişisel ayarlar
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Günlükler ve işletim sistemi dosyaları
+*.log
+.DS_Store
+Thumbs.db
