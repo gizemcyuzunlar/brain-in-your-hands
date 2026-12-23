@@ -2,8 +2,10 @@
   "name": "brain-in-your-hands",
   "private": true,
   "version": "0.1.0",
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
   "type": "module",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || exit 0",
     "setup:wasm": "node scripts/copy-wasm.mjs",
     "predev": "npm run setup:wasm",
     "dev": "vite",

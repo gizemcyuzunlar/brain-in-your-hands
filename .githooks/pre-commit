@@ -1,0 +1,10 @@
+#!/bin/sh
+# main ve yedek dallara doğrudan commit atılmasını engeller.
+branch=$(git symbolic-ref --short -q HEAD)
+case "$branch" in
+  main|backup/*)
+    if [ "$ALLOW_MAIN_COMMIT" != "1" ]; then
+      echo "'$branch' korumali. Once yeni bir dal ac:  git switch -c experiment/isim" >&2
+      exit 1
+    fi ;;
+esac

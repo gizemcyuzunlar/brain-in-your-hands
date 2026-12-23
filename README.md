@@ -2,12 +2,20 @@
 
 Creative Coding Experiment 001: web kamerasıyla algılanan el hareketleriyle döndürüp büyütebildiğin 3B bir insan beyni.
 
-## Çalıştırma
+## Kurulum ve çalıştırma
 
-[Node.js](https://nodejs.org) gerekir (20.19+ veya 22.12+).
+Gerekenler: [Node.js](https://nodejs.org) (20.19+ veya 22.12+) ve [Git](https://git-scm.com).
+
+Depoyu ilk kez indiriyorsan (`KULLANICI` yerine GitHub adın):
 
 ```powershell
-npm install
+git clone https://github.com/KULLANICI/brain-in-your-hands.git
+```
+
+Proje klasörünün içinde paketleri kur (`package-lock.json`'daki sürümlerin aynısı):
+
+```powershell
+npm ci
 ```
 
 ```powershell
@@ -16,13 +24,59 @@ npm run dev
 
 Terminalde yazan adresi (genellikle `http://localhost:5173`) aç. Kamera yalnızca `localhost` veya HTTPS üzerinde çalışır.
 
-El hareketi mantığının testleri:
+### Depoda olmayanlar nasıl geri geliyor?
+
+| Klasör | Nasıl geri gelir |
+| --- | --- |
+| `node_modules/` | `npm ci` |
+| `public/mediapipe/wasm/` | `npm run dev` ve `npm run build` öncesinde `scripts/copy-wasm.mjs` paketten kopyalar |
+| `dist/` | `npm run build` |
+
+İki model dosyası (`public/models/`) depoya dahildir. Lisansları: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Kontrol:
 
 ```powershell
 npm test
 ```
 
-> `public/models/` içindeki iki dosya (`brain.glb`, `hand_landmarker.task`) projenin parçasıdır; silme.
+## Dallarla çalışma
+
+- `main`: çalışan, kararlı sürüm. Doğrudan commit, `.githooks/pre-commit` ile engellenir (`npm ci` bunu etkinleştirir).
+- `experiment/<isim>`: her deney için ayrı dal.
+- `backup/…` ve `checkpoint-v1`: geri dönüş noktaları.
+
+Yeni deney başlatmak:
+
+```powershell
+git switch main
+```
+
+```powershell
+git switch -c experiment/sound-of-your-brain
+```
+
+Deneyi GitHub'a göndermek:
+
+```powershell
+git push -u origin experiment/sound-of-your-brain
+```
+
+Deney başarılıysa `main`'e birleştirmek (önce `npm test` ve `npm run build`):
+
+```powershell
+git switch main
+```
+
+```powershell
+git merge --no-ff experiment/sound-of-your-brain
+```
+
+```powershell
+git push
+```
+
+Bu koruma bu bilgisayardaki yanlışlıkları önler; GitHub tarafında bir kilit değildir.
 
 ## Nasıl kullanılır
 
