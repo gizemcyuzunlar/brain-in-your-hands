@@ -627,12 +627,14 @@ async function menu() {
 
 // ---------- Giriş ----------
 
-const parameter = args.shortcutParameter;
+// Scriptable sürümüne göre metin "Parameter" ya da "Text Input" alanından gelir.
+const texts = (args.plainTexts || []).filter((text) => text.trim());
+const parameter = args.shortcutParameter ?? (texts.length ? texts.join("\n") : null);
 if (config.runsInWidget) {
   await rescueFromBackup();
   await syncQueue();
   Script.setWidget(await buildWidget(config.widgetFamily));
-} else if (parameter !== null && parameter !== undefined) {
+} else if (parameter !== null) {
   const input = typeof parameter === "string" ? parameter : JSON.stringify(parameter);
   Script.setShortcutOutput(await captureFrom(input));
 } else if (config.runsInApp) {

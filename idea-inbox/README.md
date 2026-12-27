@@ -68,7 +68,7 @@ Kestirmeleri iPhone'da elle kurman gerekir: iOS yalnızca imzalı kestirme dosya
 | 1 | **Dictate Text** (Metni Dikte Et) | Language: **Turkish (Türkiye)** · Stop Listening: **After Pause** |
 | 2 | **Text** (Metin) | Aşağıdaki iki satır |
 | 3 | **Append to Text File** (Metin Dosyasına Ekle) | Eklenecek: 2. adımdaki **Text** · Klasör: **iCloud Drive › Scriptable** · File Path: `IdeaInbox/yedek.txt` · Make New Line: **açık** |
-| 4 | **Run Script** (Scriptable) | Script: **IdeaInbox** · Parameter: 2. adımdaki **Text** · Run In App: **kapalı** · Show When Run: **kapalı** |
+| 4 | **Run Script** (Scriptable) | Script: **IdeaInbox** · Input Type: **Text** · tek Text Input satırı: 2. adımdaki **Text** · Show When Run ve Open When Run: **kapalı** (eski sürümde alan adları Parameter ve Run In App) |
 | 5 | **Vibrate Device** (Aygıtı Titret) | |
 | 6 | **Show Notification** (Bildirim Göster) | İçerik: **Run Script** sonucu · Play Sound: **kapalı** |
 

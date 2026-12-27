@@ -50,7 +50,7 @@ export function makePhone({ server, configured = true, categories = [] } = {}) {
     local.set("local/IdeaInbox/settings.json", JSON.stringify({ dataSourceId: "ds", categories }));
   }
 
-  async function run({ parameter = null, widget = null, widgetParameter = null, app = false, answers = [], now } = {}) {
+  async function run({ parameter = null, texts = [], widget = null, widgetParameter = null, app = false, answers = [], now } = {}) {
     const output = { alerts: [] };
     const queue = [...answers];
     class Request {
@@ -84,7 +84,7 @@ export function makePhone({ server, configured = true, categories = [] } = {}) {
         contains: (k) => keychain.has(k), get: (k) => keychain.get(k), set: (k, v) => keychain.set(k, v),
       },
       Request, Alert, Date: FakeDate,
-      args: { shortcutParameter: parameter, widgetParameter },
+      args: { shortcutParameter: parameter, plainTexts: texts, widgetParameter },
       config: { runsInWidget: Boolean(widget), widgetFamily: widget, runsInApp: app },
       Script: {
         setWidget: (w) => { output.widget = w; },

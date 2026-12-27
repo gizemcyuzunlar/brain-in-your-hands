@@ -28,6 +28,13 @@ test("konuşma aynen, gerekli alanlarla kaydedilir", async () => {
   assert.equal(page["Bağlantı"], undefined);
 });
 
+test("yeni Scriptable'ın Text Input alanı da kabul edilir", async () => {
+  const { notion, phone } = setupPhone();
+  assert.match((await phone.run({ texts: [speak("text input ile"), ""] })).message, /^✓ Notion/);
+  assert.equal(content(notion.pages[0]["Orijinal metin"]), "text input ile");
+  assert.match((await phone.run({ texts: [""] })).message, /Gönderilen: 0/);
+});
+
 test("çevrimdışı fikir kuyrukta kalır, bağlantı gelince gider", async () => {
   const { notion, phone } = setupPhone();
   notion.mode = "offline";
