@@ -670,9 +670,9 @@ async function notion(method, path, body) {
   const status = r.response.statusCode
   if (status >= 200 && status < 300) return json
   const known = {
-    401: "Notion rejected the token. Run Notion setup again with a valid one.",
+    401: "Notion rejected the token. It may have expired or been revoked: run Notion setup again with a new one.",
     403: "The Notion connection is missing a permission. It needs to read, insert and update content.",
-    404: "Notion cannot find the content database. Open it in Notion and add your connection to it.",
+    404: "Notion cannot find the content database. In Notion, give your connection access to it.",
     429: "Notion is busy. Wait a minute and try again.",
   }
   throw new NotionError(known[status] || `Notion error ${status}: ${json.message || "unknown"}`, status)

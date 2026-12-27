@@ -225,7 +225,7 @@ test('Notion: mevcut sayfaya ekleme yalnızca bir kez yapılır, var olan içeri
 });
 
 test('Notion: arama başarısızsa hiçbir şey oluşturulmaz; hata anlaşılır', async () => {
-  for (const [status, text] of [[404, /add your connection/], [429, /busy/], [500, /500/]]) {
+  for (const [status, text] of [[404, /give your connection access/], [429, /busy/], [500, /500/]]) {
     const db = fakeNotion([], { fail: (m, p) => p.endsWith('/query') && { status, json: { message: 'x' } } });
     assert.match((await save(db)).message, text);
     assert.equal(creates(db), 0);
