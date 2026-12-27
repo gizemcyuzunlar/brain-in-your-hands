@@ -921,7 +921,7 @@ function detailHTML(c, issue) {
 <style>
 :root { color-scheme: light; }
 * { box-sizing: border-box; margin: 0; }
-body { background: ${theme.card}; color: ${INK}; font: 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; padding: 22px 22px calc(112px + env(safe-area-inset-bottom)); -webkit-text-size-adjust: 100%; }
+body { background: ${theme.card}; color: ${INK}; font: 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; padding: 72px 22px calc(112px + env(safe-area-inset-bottom)); -webkit-text-size-adjust: 100%; }
 main { max-width: 620px; margin: 0 auto; }
 .top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; margin-bottom: 14px; }
 .top span:last-child, .field { color: #5C5764; }
@@ -988,7 +988,7 @@ async function showDetail(concept, issue) {
     if (result.kind === "saved") return show("Already saved. No second copy was made.", [open])
     if (result.kind === "appended") return show("Added to the existing page.", [open])
     found = result
-    return show(`You already have a page on this: “${result.title}”.`, [{ label: "Add to that page", href: "dailybrain://append", primary: true }, { label: "Open it", href: result.url }])
+    return show(`You already have a page on this: “${result.title}”`, [{ label: "Add to that page", href: "dailybrain://append", primary: true }, { label: "Open it", href: result.url }])
   }
 
   const act = async (work) => {
