@@ -16,3 +16,6 @@ public/mediapipe/
 *.log
 .DS_Store
 Thumbs.db
+
+# Idea Inbox önizlemesi (tools/preview.mjs yeniden üretir)
+idea-inbox/previews/index.html
