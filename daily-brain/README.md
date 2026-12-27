@@ -116,7 +116,7 @@ Otomatik testler (`npm test`) telefona gidecek dosyayı sahte bir Scriptable ve 
 - [ ] Notion setup "Connected" diyor
 - [ ] Yeni bir kavram "Fikir Kutusu"nda doğru alanlarla görünüyor
 - [ ] Aynı kavrama ikinci dokunuş yeni sayfa açmıyor
-- [ ] Loss Aversion (3. kart) mevcut "Kayıptan Kaçınma" sayfasını buluyor
+- [ ] Ödül Tahmin Hatası (1. kart) mevcut "Dopamin ödülde değil, beklentide." sayfasını buluyor
 - [ ] Ertesi gün kart değişiyor
 - [ ] Kullandığın ana ekran görünümünde (açık, koyu, renkli, şeffaf) okunuyor
 
