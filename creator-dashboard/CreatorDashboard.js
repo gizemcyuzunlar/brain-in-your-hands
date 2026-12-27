@@ -467,12 +467,13 @@ function row(parent, width) {
 }
 
 // Sabit genişlikli yığınlar içeriği ortalar; sağdaki esnek boşluk sola yaslar.
-function column(parent, width, url) {
+// iOS bu boşluğa en az 8 pt ayırır: içerik sütunu zaten dolduruyorsa (filled) eklenmez, yoksa kenarı kesilir.
+function column(parent, width, url, filled = false) {
   const outer = row(parent, width);
   if (url) outer.url = url;
   const stack = outer.addStack();
   stack.layoutVertically();
-  outer.addSpacer();
+  if (!filled) outer.addSpacer();
   return stack;
 }
 
@@ -493,8 +494,9 @@ function bar(parent, width, height, color) {
 function goalBar(parent, width, ratio) {
   const track = bar(parent, width, 4, COLORS.rule);
   track.layoutHorizontally();
-  if (ratio > 0) bar(track, Math.max(4, Math.round(width * Math.min(1, ratio))), 4, COLORS.olive);
-  track.addSpacer();
+  const done = ratio > 0 ? Math.max(4, Math.round(width * Math.min(1, ratio))) : 0;
+  if (done) bar(track, done, 4, COLORS.olive);
+  if (done < width) track.addSpacer(width - done);
 }
 
 function targetSegments(parent, width, done, target) {
@@ -629,7 +631,7 @@ function metricsRow(widget, model, settings, width, size, sparkHeight) {
   line.topAlignContent();
   followersBlock(column(line, columnWidth, settings.links.goal), model, size);
   line.addSpacer(16);
-  reachBlock(column(line, columnWidth, settings.links.analytics), model, columnWidth, sparkHeight);
+  reachBlock(column(line, columnWidth, settings.links.analytics, Boolean(model.account.spark)), model, columnWidth, sparkHeight);
 }
 
 function drawMedium(widget, model, settings, now, width) {
@@ -672,7 +674,7 @@ function drawLarge(widget, model, settings, now, width) {
   const middle = widget.addStack();
   middle.layoutHorizontally();
   middle.topAlignContent();
-  const week = column(middle, columnWidth, links.calendar);
+  const week = column(middle, columnWidth, links.calendar, true);
   text(week, "Bu hafta yayında", sans(11), COLORS.muted);
   week.addSpacer(5);
   for (const [label, key] of [["Reels", "reels"], ["Carousel", "carousel"]]) {

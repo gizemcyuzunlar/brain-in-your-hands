@@ -120,6 +120,22 @@ export function texts(widget) {
   return flatten(widget).filter((node) => node.kind === "text").map((node) => node.text);
 }
 
+// iOS'ta esnek boşluk da en az bu kadar yer kaplar. Sığmayan içerik ortalanır ve iki yandan kesilir.
+const MIN_SPACER = 8;
+
+export function minWidth(node) {
+  if (node.kind === "spacer") return node.length ?? MIN_SPACER;
+  if (node.kind === "image") return node.imageSize.width;
+  if (node.kind === "text") return 0;
+  if (node.size && node.size.width > 0) return node.size.width;
+  return contentMinWidth(node);
+}
+
+export function contentMinWidth(node) {
+  const widths = node.children.filter((c) => node.axis === "horizontal" || c.kind !== "spacer").map(minWidth);
+  return node.axis === "horizontal" ? widths.reduce((sum, w) => sum + w, 0) : Math.max(0, ...widths);
+}
+
 // ---- Önizleme: aynı widget ağacını HTML'e çevirir (iOS'un yerleşimine yakın, birebir değil).
 
 const escape = (value) => value.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -130,7 +146,7 @@ const stretches = (node) => node.kind === "stack" && !(node.size && node.size.wi
 export function toHtml(node, theme, parentAxis) {
   const css = [];
   if (node.kind === "spacer") {
-    return `<i style="${node.length === null ? "flex:1 1 0" : `flex:0 0 ${node.length}px`}"></i>`;
+    return `<i style="${node.length === null ? `flex:1 0 ${parentAxis === "horizontal" ? MIN_SPACER : 0}px` : `flex:0 0 ${node.length}px`}"></i>`;
   }
   if (node.kind === "text") {
     css.push(`font:${node.font.weight} ${node.font.size}px/1.2 ${node.font.name === "system" ? "Inter" : "Gelasio,Georgia,serif"}`);

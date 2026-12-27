@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createWorld, flatten, texts } from "./scriptable-mock.mjs";
+import { contentMinWidth, createWorld, flatten, texts } from "./scriptable-mock.mjs";
 import { NOW, POSTS, SETTINGS, notion, post, snapshotDays } from "./fixtures.mjs";
 
 const TOKEN = "ntn_gizli_test_anahtari";
@@ -192,4 +192,16 @@ test("güvenlik: yalnızca okuma istekleri; anahtar önbelleğe, günlüğe ya d
     assert.ok(!request.url.includes(TOKEN));
   }
   assert.ok(!JSON.stringify([w.files, w.logs, widget]).includes(TOKEN));
+});
+
+test("sabit genişlikli hiçbir yığın taşmaz (iOS'ta taşan sütunun sol kenarı kesilir)", async () => {
+  const full = snapshotDays({ followers: () => 50000 });
+  for (const respond of [notion(), notion({ days: null }), notion({ days: full })]) {
+    for (const family of ["small", "medium", "large"]) {
+      for (const node of flatten(await world({ respond }).run(family))) {
+        if (node.kind !== "stack" || !node.size || !(node.size.width > 0)) continue;
+        assert.ok(contentMinWidth(node) <= node.size.width + 0.01, `${family}: ${contentMinWidth(node)} > ${node.size.width}`);
+      }
+    }
+  }
 });
