@@ -205,3 +205,10 @@ test("sabit genişlikli hiçbir yığın taşmaz (iOS'ta taşan sütunun sol ken
     }
   }
 });
+
+test("çizgi grafiği sabit genişlikli bir kutunun içinde değildir (kesilemez)", async () => {
+  for (const family of ["medium", "large"]) {
+    const boxes = flatten(await world().run(family)).filter((node) => node.size && node.size.width > 0);
+    assert.ok(!boxes.some((box) => flatten(box).some((node) => node.kind === "image")), family);
+  }
+});

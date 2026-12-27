@@ -6,6 +6,7 @@
 // Notion'dan yalnızca okur; hiçbir kaydı değiştirmez.
 // Eksik veri "—" ile, eski veri tarihiyle gösterilir; hiçbir sayı tahmin edilmez.
 
+const VERSION = "1.2";
 const CONFIG_MODULE = "CreatorDashboardConfig";
 const TOKEN_KEY = "creator-dashboard.notion-token";
 const CACHE_FILE = "creator-dashboard-cache.json";
@@ -467,9 +468,10 @@ function row(parent, width) {
 }
 
 // Sabit genişlikli yığınlar içeriği ortalar; sağdaki esnek boşluk sola yaslar.
-// iOS bu boşluğa en az 8 pt ayırır: içerik sütunu zaten dolduruyorsa (filled) eklenmez, yoksa kenarı kesilir.
+// iOS bu boşluğa en az 8 pt ayırır ve sabit genişliğe sığmayanı keser. Bu yüzden içerik sütunu
+// zaten dolduruyorsa (filled) ne boşluk ne de sabit genişlik verilir; genişliği içerik belirler.
 function column(parent, width, url, filled = false) {
-  const outer = row(parent, width);
+  const outer = row(parent, filled ? 0 : width);
   if (url) outer.url = url;
   const stack = outer.addStack();
   stack.layoutVertically();
@@ -820,7 +822,7 @@ async function testConnection() {
 
 async function runMenu() {
   const menu = new Alert();
-  menu.title = "Creator Dashboard";
+  menu.title = `Creator Dashboard ${VERSION}`;
   const actions = [
     ["Önizle: küçük", async () => (await createWidget("small", new Date())).presentSmall()],
     ["Önizle: orta", async () => (await createWidget("medium", new Date())).presentMedium()],
