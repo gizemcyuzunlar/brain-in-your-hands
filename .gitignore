@@ -16,3 +16,6 @@ public/mediapipe/
 *.log
 .DS_Store
 Thumbs.db
+
+# Creator Dashboard: kişisel ayarlar (Notion kimlikleri)
+creator-dashboard/CreatorDashboardConfig.js
